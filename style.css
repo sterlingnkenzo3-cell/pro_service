@@ -1,0 +1,514 @@
+/* =====================================================================
+   Style du site PRO SERVICES (page client, gestion, documents).
+
+   Idée directrice : l'univers de l'imprimerie. La seule signature
+   décorative est la bande de contrôle couleur (cyan, magenta, jaune,
+   noir) que les imprimeurs mettent au bord d'une feuille. Tout le reste
+   reste sobre : papier blanc, encre bleue du logo, rouge repère.
+
+   Les couleurs et les polices sont dans :root : pour les changer, on ne
+   touche qu'à ces lignes. Écrit d'abord pour téléphone, puis élargi.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+:root {
+    /* Couleurs du logo */
+    --encre: #1a3a8c;
+    --encre-fonce: #112860;
+    --encre-clair: #e8eefb;
+    --rouge: #d7263d;
+
+    /* Bande de contrôle couleur */
+    --cyan: #00a3e0;
+    --magenta: #e6007e;
+    --jaune: #ffd100;
+    --noir: #17181c;
+
+    /* Statuts des commandes */
+    --vert: #1b7f3b;
+    --ambre: #b36b00;
+    --sarcelle: #0b7a75;
+    --ardoise: #6b7280;
+
+    /* Surfaces et texte */
+    --papier: #f2f4f8;
+    --blanc: #ffffff;
+    --trait: #d9dee8;
+    --trait-fort: #b3bccd;
+    --texte: #14181f;
+    --texte-doux: #566074;
+    --focus: #0077b6;
+
+    /* Polices : titres et chiffres en Archivo, texte en Source Sans 3 */
+    --police-titre: "Archivo", "Segoe UI", Arial, sans-serif;
+    --police-texte: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+
+/* Un élément avec l'attribut hidden doit rester caché, quoi que dise le reste du CSS */
+[hidden] {
+    display: none !important;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--police-texte);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--texte);
+}
+
+a {
+    color: var(--encre);
+}
+
+/* ----- Composants communs : boutons, champs, messages ----- */
+
+button {
+    font: inherit;
+    font-weight: 700;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 2px solid var(--encre);
+    border-radius: 6px;
+    background: var(--encre);
+    color: var(--blanc);
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background: var(--encre-fonce);
+    border-color: var(--encre-fonce);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Bouton discret : contour seulement */
+button.secondaire,
+#btn-deconnexion,
+#btn-imprimer {
+    background: var(--blanc);
+    color: var(--encre);
+}
+
+button.secondaire:hover:not(:disabled),
+#btn-deconnexion:hover:not(:disabled),
+#btn-imprimer:hover:not(:disabled) {
+    background: var(--encre-clair);
+    border-color: var(--encre);
+}
+
+label {
+    display: block;
+    margin: 14px 0 4px;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    font: inherit;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 2px solid var(--trait-fort);
+    border-radius: 6px;
+    background: var(--blanc);
+    color: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--encre);
+}
+
+textarea {
+    resize: vertical;
+}
+
+:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+.message-succes,
+.message-erreur {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    border-left: 5px solid;
+    font-weight: 600;
+}
+
+.message-succes {
+    background: #e6f4ea;
+    color: #14532d;
+    border-left-color: var(--vert);
+}
+
+.message-erreur {
+    background: #fdecec;
+    color: #8a1c1c;
+    border-left-color: var(--rouge);
+}
+
+/* Un message vide ne doit pas laisser de boîte colorée */
+.message-succes:empty,
+.message-erreur:empty {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    button {
+        transition: background-color 0.15s, border-color 0.15s;
+    }
+}
+
+/* ----- Mise en page des pages du site (body class="site") ----- */
+
+.site {
+    background: var(--papier);
+}
+
+/* En-tête : logo, titre, et la bande de contrôle couleur en bas */
+.site > header {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    padding: 14px 16px 22px;
+    background: var(--blanc);
+}
+
+.site > header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 6px;
+    background: linear-gradient(
+        to right,
+        var(--cyan) 0 25%,
+        var(--magenta) 25% 50%,
+        var(--jaune) 50% 75%,
+        var(--noir) 75% 100%
+    );
+}
+
+.site > header h1 {
+    flex: 1 1 auto;
+    margin: 0;
+    font-family: var(--police-titre);
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--encre);
+}
+
+#logo-site {
+    height: 56px;
+    width: auto;
+}
+
+#btn-deconnexion {
+    margin-left: auto;
+}
+
+.site main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.site section {
+    margin-bottom: 16px;
+    padding: 18px 16px;
+    background: var(--blanc);
+    border: 1px solid var(--trait);
+    border-radius: 8px;
+}
+
+.site h2 {
+    margin: 0 0 14px;
+    font-family: var(--police-titre);
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--encre);
+}
+
+.site > footer {
+    padding: 20px 16px 28px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--texte-doux);
+}
+
+.site form button[type="submit"] {
+    width: 100%;
+    margin-top: 18px;
+}
+
+#form-connexion {
+    max-width: 420px;
+}
+
+/* ----- Page client : catalogue ----- */
+
+#catalogue {
+    display: grid;
+    gap: 14px;
+}
+
+.produit {
+    padding: 14px 16px 16px;
+    border: 1px solid var(--trait);
+    border-radius: 8px;
+    background: var(--blanc);
+}
+
+.produit-nom {
+    margin: 0 0 4px;
+    font-family: var(--police-titre);
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.produit-description {
+    margin: 0 0 10px;
+    color: var(--texte-doux);
+}
+
+/* Le prix est une pastille : on le repère avant de lire le reste */
+.produit-prix {
+    display: inline-block;
+    margin: 0 0 6px;
+    padding: 2px 12px;
+    border-radius: 999px;
+    background: var(--encre-clair);
+    font-family: var(--police-titre);
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--encre);
+}
+
+.produit-quantite {
+    max-width: 160px;
+}
+
+.produit-estimation {
+    margin: 10px 0 0;
+    min-height: 1.5em;
+    font-weight: 700;
+    color: var(--vert);
+}
+
+/* Le total reste visible en bas de l'écran pendant qu'on parcourt les produits */
+#total-estime {
+    position: sticky;
+    bottom: 12px;
+    margin: 18px 0 0;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: var(--encre);
+    box-shadow: 0 0 0 6px var(--blanc);
+    color: var(--blanc);
+    font-family: var(--police-titre);
+    font-weight: 800;
+}
+
+#total-estime:empty {
+    display: none;
+}
+
+/* ----- Espace de gestion : commandes ----- */
+
+#resume-commandes {
+    margin: 14px 0;
+    color: var(--texte-doux);
+}
+
+.commande {
+    margin-bottom: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--trait);
+    border-left-width: 6px;
+    border-radius: 8px;
+    background: var(--blanc);
+}
+
+/* Titre d'une commande : numéro, statut en pastille, date à droite */
+.commande h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin: 0 0 10px;
+}
+
+.commande-numero {
+    font-family: var(--police-titre);
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.badge-statut {
+    padding: 2px 12px;
+    border-radius: 999px;
+    background: var(--ardoise);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--blanc);
+}
+
+.commande-date {
+    margin-left: auto;
+    font-family: var(--police-texte);
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--texte-doux);
+}
+
+.commande p {
+    margin: 6px 0;
+}
+
+.commande-statut {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.commande-statut label {
+    margin: 0;
+}
+
+.select-statut {
+    width: auto;
+    min-width: 180px;
+}
+
+/* Les lignes se lisent comme une facture : une ligne par article, séparées par un trait */
+.commande ul {
+    margin: 12px 0 8px;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--trait);
+}
+
+.commande li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--trait);
+}
+
+.commande-total {
+    text-align: right;
+    font-family: var(--police-titre);
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.form-prix {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.form-prix label {
+    margin: 0;
+}
+
+.champ-prix {
+    width: 160px;
+}
+
+.site .form-prix button[type="submit"] {
+    width: auto;
+    margin-top: 0;
+}
+
+.commande-documents {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--trait-fort);
+}
+
+.commande-documents p {
+    margin: 0;
+}
+
+.commande-aide {
+    flex-basis: 100%;
+    font-size: 0.9rem;
+    color: var(--texte-doux);
+}
+
+/* Couleur du statut : bordure de la carte et pastille */
+.statut-nouvelle { border-left-color: var(--rouge); }
+.statut-nouvelle .badge-statut { background: var(--rouge); }
+
+.statut-confirmee { border-left-color: var(--focus); }
+.statut-confirmee .badge-statut { background: var(--focus); }
+
+.statut-en_production { border-left-color: var(--ambre); }
+.statut-en_production .badge-statut { background: var(--ambre); }
+
+.statut-prete { border-left-color: var(--sarcelle); }
+.statut-prete .badge-statut { background: var(--sarcelle); }
+
+.statut-livree { border-left-color: var(--vert); }
+.statut-livree .badge-statut { background: var(--vert); }
+
+.statut-annulee {
+    border-left-color: var(--ardoise);
+    opacity: 0.75;
+}
+
+/* ----- Écrans plus larges (tablette, PC) ----- */
+
+@media (min-width: 640px) {
+    .site > header {
+        padding: 16px 28px 26px;
+    }
+
+    .site > header h1 {
+        font-size: 1.4rem;
+    }
+
+    .site main {
+        padding: 28px 20px;
+    }
+
+    .site section {
+        padding: 26px 28px;
+    }
+
+    #catalogue {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .site form button[type="submit"] {
+        width: auto;
+        min-width: 260px;
+    }
+}

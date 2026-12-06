@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PRO SERVICES</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body class="site">
+        <header>
+            <img id="logo-site" alt="" height="60" hidden>
+            <h1>PRO SERVICES</h1>
+        </header>
+
+        <main>
+            <section>
+                <h2>Nos Produits</h2>
+
+                <div id="catalogue"></div>
+            </section>
+
+            <section>
+                <h2>Passez la commande</h2>
+
+                <form id="form-commande">
+                    <label for="nom">Nom</label>
+                    <input type="text" id="nom" name="nom" required maxlength="100" autocomplete="name">
+
+                    <label for="telephone">WhatsApp (sans espaces)</label>
+                    <input type="tel" id="telephone" name="telephone" required autocomplete="tel" pattern="\+?[0-9]{8,15}" placeholder="+242XXXXXXXXX">
+
+                    <label for="note">Note (facultatif)</label>
+                    <textarea id="note" name="note" maxlength="1000" rows="3"></textarea>
+
+                    <label for="date-souhaitee">Date souhaitée</label>
+                    <input type="date" id="date-souhaitee" name="date-souhaitee">
+
+                    <button type="submit">Envoyer la commande</button>
+
+                    <div id="message" aria-live="polite"></div>
+                </form>
+
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 PRO SERVICE. Tous droits réservés.</p>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="config.js"></script>
+        <script src="logo.js"></script>
+        <script src="test.js"></script>
+    </body>
+</html>

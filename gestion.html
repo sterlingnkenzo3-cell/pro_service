@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PRO SERVICES - Gestion des commandes</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body class="site">
+        <header>
+            <img id="logo-site" alt="" height="60" hidden>
+            <h1>PRO SERVICES - Gestion des commandes</h1>
+
+            <button type="button" id="btn-deconnexion" hidden>Se déconnecter</button>
+        </header>
+
+        <main>
+            <section id="section-connexion">
+                <h2>Connexion</h2>
+
+                <form id="form-connexion">
+                    <label for="email">Email :</label>
+                    <input type="email" id="email" name="email" required autocomplete="username">
+
+                    <label for="mot-de-passe">Mot de passe :</label>
+                    <input type="password" id="mot-de-passe" name="mot-de-passe" required autocomplete="current-password">
+
+                    <button type="submit">Se connecter</button>
+                    <div id="message-connexion" aria-live="polite"></div>
+                </form>
+            </section>
+
+            <section id="section-gestion" hidden>
+                <h2>Gestion des commandes</h2>
+
+                <div id="liste-commandes"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 PRO SERVICE. Tous droits réservés.</p>
+        </footer>
+        
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="config.js"></script>
+        <script src="logo.js"></script>
+        <script src="gestion.js"></script>
+    </body>
+</html>

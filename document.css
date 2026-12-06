@@ -1,0 +1,75 @@
+/* Mise en page minimale du devis / de la facture, et de son impression.
+   Le style complet du site viendra dans une passe commune plus tard. */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 16px;
+    color: #111;
+}
+
+.doc-logo {
+    max-height: 80px;
+    max-width: 200px;
+}
+
+#doc-lignes {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+}
+
+#doc-lignes th,
+#doc-lignes td {
+    border: 1px solid #999;
+    padding: 6px 8px;
+    text-align: left;
+}
+
+/* Quantité, prix et total alignés à droite */
+#doc-lignes th:nth-child(n+2),
+#doc-lignes td:nth-child(n+2) {
+    text-align: right;
+}
+
+#doc-lignes tfoot th {
+    text-align: right;
+}
+
+.doc-reste {
+    font-weight: bold;
+}
+
+.message-erreur {
+    color: #b00020;
+}
+
+.message-succes {
+    color: #1b5e20;
+}
+
+/* Marge de page à 0 : le navigateur n'imprime plus son en-tête et son pied de page
+   (date, adresse localhost...). La marge réelle est donnée au body, plus bas. */
+@page {
+    size: A4;
+    margin: 0;
+}
+
+/* À l'impression (et à l'enregistrement en PDF) : seulement le document */
+@media print {
+    .no-print,
+    #message-document {
+        display: none !important;
+    }
+
+    body {
+        max-width: none;
+        padding: 15mm;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+}
